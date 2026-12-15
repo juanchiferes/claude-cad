@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "autocad-mcp"
+version = "0.1.0"
+description = "Servidor MCP para dibujar y editar planos de AutoCAD desde Claude"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.2",
+    "ezdxf>=1.1",
+    "pywin32>=306; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+preview = ["matplotlib>=3.7"]
+dev = ["pytest>=8", "matplotlib>=3.7"]
+
+[project.scripts]
+autocad-mcp = "autocad_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/autocad_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
